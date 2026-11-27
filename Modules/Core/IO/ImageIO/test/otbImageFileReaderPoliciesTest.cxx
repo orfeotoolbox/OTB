@@ -85,7 +85,7 @@ int otbImageFileReader_StreamedReadingPolicy_Test(int itkNotUsed(argc), char* ar
   {
     if (std::smatch sub; std::regex_search(line, sub, re_line))
     {
-      expected_y_idx_next = std::min(expected_y_idx + buffer_height, size_y);
+      expected_y_idx_next = std::min<unsigned long>(expected_y_idx + buffer_height, size_y);
 
       // std::cout << "-> " << line << "\n";
       std::cout << "  --> " << sub[1] << "\t  Δ" << sub[2] << "  @" << sub[3] << "\n";
@@ -179,7 +179,7 @@ int otbImageFileReader_BufferedReadingPolicy_Test(int itkNotUsed(argc), char* ar
       auto const actual_idx_end   = std::stoul(sub[2]);
       auto const actual_height    = std::stoul(sub[3]);
 
-      auto expected_y_idx_end = std::min(
+      auto expected_y_idx_end = std::min<unsigned long>(
           stream_iter * expected_buffer_height + radius,
           size_y);
 
