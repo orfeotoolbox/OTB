@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2005-2024 Centre National d'Etudes Spatiales (CNES)
+ * Copyright (C) 2005-2026 Centre National d'Etudes Spatiales (CNES)
  *
  * This file is part of Orfeo Toolbox
  *
@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -113,7 +113,7 @@ std::string QGISLineFactory(const Application::Pointer app,
     throw std::runtime_error("No mapping found for parameter '" + paramKey +
                              "' type=" + parameterTypesStrings[type]);
   }
-  
+
   std::string qgis_type = it->second;
 
   if (param->GetMandatory())
@@ -249,12 +249,12 @@ std::string QGISLineFactory(const Application::Pointer app,
     fieldParam = dynamic_cast<FieldParameter*>(param.GetPointer());
     filterType = FilterType::NONE;
 
-    for (auto type : fieldParam->GetTypeFilter())
+    for (auto filter_type : fieldParam->GetTypeFilter())
     {
-      if (type == OFTString)
-      filterType |= FilterType::STRING;
-      else if (type == OFTInteger || type == OFTInteger64 || type == OFTReal)
-      filterType |= FilterType::NUMERIC;
+      if (filter_type == OFTString)
+        filterType |= FilterType::STRING;
+      else if (filter_type == OFTInteger || filter_type == OFTInteger64 || filter_type == OFTReal)
+        filterType |= FilterType::NUMERIC;
     }
 
     if (filterType == FilterType::NONE || filterType == FilterType::MIXED)
