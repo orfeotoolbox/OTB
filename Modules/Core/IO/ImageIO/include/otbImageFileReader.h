@@ -159,11 +159,9 @@ protected:
 
   explicit ImageFileReader(
       bool mustReuseLoadedRegion
-  )
-  : ImageFileReader(0, mustReuseLoadedRegion)
-  {}
+  );
 
-  ~ImageFileReader() override = default;
+  ~ImageFileReader() override;
   void PrintSelf(std::ostream& os, itk::Indent indent) const override;
 
   /** Convert a block of pixels from one type to another. */

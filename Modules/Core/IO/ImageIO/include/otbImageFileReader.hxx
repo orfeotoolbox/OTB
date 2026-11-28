@@ -73,6 +73,18 @@ ImageFileReader<TOutputImage, ConvertPixelTraits>
 }
 
 template <class TOutputImage, class ConvertPixelTraits>
+ImageFileReader<TOutputImage, ConvertPixelTraits>
+::ImageFileReader(
+    bool mustReuseLoadedRegion
+)
+: ImageFileReader(0, mustReuseLoadedRegion)
+{}
+
+template <class TOutputImage, class ConvertPixelTraits>
+ImageFileReader<TOutputImage, ConvertPixelTraits>
+::~ImageFileReader() = default;
+
+template <class TOutputImage, class ConvertPixelTraits>
 void ImageFileReader<TOutputImage, ConvertPixelTraits>
 ::PrintSelf(std::ostream& os, itk::Indent indent) const
 {
