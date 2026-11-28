@@ -126,6 +126,11 @@ int otbImageFileReader_BufferedReadingPolicy_Test(int itkNotUsed(argc), char* ar
   auto  const radius         = std::stoul(argv[3]);
   auto  const nb_strips      = std::stoul(argv[4]);
   bool  const do_bufferize   = std::stoul(argv[5]);
+  std::cout << "From:      " << inputFilename << "\n";
+  std::cout << "To:        " << outputFilename << "\n";
+  std::cout << "Radius:    " << radius << "\n";
+  std::cout << "NbStrips:  " << nb_strips << "\n";
+  std::cout << "Bufferize: " << do_bufferize << "\n";
 
   using InputPixelType  = unsigned char;
   using OutputPixelType = unsigned char;
@@ -191,7 +196,7 @@ int otbImageFileReader_BufferedReadingPolicy_Test(int itkNotUsed(argc), char* ar
              "{}th stream index start expected to be {}, but {} has been found in logs\n>>> {}",
              stream_iter, expected_y_idx, actual_idx_start, sub[0].str()
       );
-      EXPECT(expected_y_idx == actual_idx_start,
+      EXPECT(expected_y_idx_end == actual_idx_end,
              "{}th stream index end expected to be {}, but {} has been found in logs\n>>> {}",
              stream_iter, expected_y_idx_end, actual_idx_end, sub[0].str()
       );
@@ -206,7 +211,6 @@ int otbImageFileReader_BufferedReadingPolicy_Test(int itkNotUsed(argc), char* ar
          "{} streams were expected, but {} were actually found.",
          nb_expected_loads, stream_iter-1
   );
-
 
   return EXIT_SUCCESS;
 }
