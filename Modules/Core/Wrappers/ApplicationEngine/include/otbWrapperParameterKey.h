@@ -144,7 +144,16 @@ private:
   ParameterKey(const Self&) = delete;
   void operator=(const Self&) = delete;
 
+#ifdef _MSC_VER
+  // C4251: std::string has no dll-interface; the member is private and
+  // never exposed across the DLL boundary.
+#  pragma warning(push)
+#  pragma warning(disable : 4251)
+#endif
   std::string m_Key;
+#ifdef _MSC_VER
+#  pragma warning(pop)
+#endif
 };
 
 } // end namespace Wrapper

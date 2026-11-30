@@ -47,7 +47,7 @@ const std::string timePointFormat = "%Y-%m-%dT%H:%M:%S";
 // Add some operators not defined in boost
 
 // division by a scalar and ratio
-template <typename T, typename R> struct dividable 
+template <typename T, typename R> struct dividable
 {
   typedef R scalar_type;
   friend T operator/(T lhs, scalar_type const& rhs)
@@ -63,7 +63,7 @@ template <typename T, typename R> struct dividable
 
 template <typename U, typename V> struct substractable_asym
 {
-  friend U operator-(V const& lhs, V const& rhs) 
+  friend U operator-(V const& lhs, V const& rhs)
   {
     return V::template diff<U,V>(lhs, rhs);
   }
@@ -105,7 +105,7 @@ public:
   std::ostream & Display(std::ostream & os) const;
   std::istream & Read   (std::istream & is, const std::string & format = details::timePointFormat);
 
-  template <typename U, typename V> static U diff(V const& lhs, V const& rhs) 
+  template <typename U, typename V> static U diff(V const& lhs, V const& rhs)
   {
     U const res(lhs.m_Time - rhs.m_Time);
     return res;
@@ -115,7 +115,7 @@ public:
   {
     return lhs.m_Time < rhs.m_Time;
   }
-  
+
   friend bool operator == (TimePoint const& lhs, TimePoint const& rhs)
   {
     return lhs.m_Time == rhs.m_Time;
@@ -149,8 +149,20 @@ public:
   friend TimePoint& operator-=(TimePoint & u, Duration const& v);
 
 private:
+#ifdef _MSC_VER
+  // Disable: warning C4251: 'otb::MetaData::TimePoint::m_Time':
+  // 'std::chrono::time_point<std::chrono::system_clock,otb::MetaData::details::InternalDurationType>'
+  // needs to have dll-interface to be used by clients of 'otb::MetaData::TimePoint'
+  // -> TimePoint in exported w/ __declspec(dllexport) => MSVC expects every non-static data member
+  // type to be exported too, but `std::chrono::time_point<...>` is a standard library template and
+  // isn't dll-interfaced.
+#  pragma warning(push)
+#  pragma warning(disable : 4251)
+#endif
   InternalTimePointType m_Time;
-
+#ifdef _MSC_VER
+#  pragma warning(pop)
+#endif
 };
 
 /** \class Duration
@@ -229,12 +241,12 @@ public:
   {
     return lhs.m_Duration < rhs.m_Duration;
   }
-  
+
   friend bool operator == (Duration const& lhs, Duration const& rhs)
   {
     return lhs.m_Duration == rhs.m_Duration;
   }
-  
+
   friend TimePoint& operator+=(TimePoint & u, Duration const& v)
   {
     u.m_Time += v.m_Duration;
@@ -253,7 +265,20 @@ public:
   friend OTBMetadata_EXPORT Duration Abs(Duration d);
 
 private:
+#ifdef _MSC_VER
+  // Disable: warning C4251: 'otb::MetaData::Duration::m_Duration':
+  // 'std::chrono::time_point<std::chrono::system_clock,otb::MetaData::details::InternalDurationType>'
+  // needs to have dll-interface to be used by clients of 'otb::MetaData::Duration'
+  // -> Duration in exported w/ __declspec(dllexport) => MSVC expects every non-static data member
+  // type to be exported too, but `std::chrono::time_point<...>` is a standard library template and
+  // isn't dll-interfaced.
+#  pragma warning(push)
+#  pragma warning(disable : 4251)
+#endif
   InternalDurationType m_Duration;
+#ifdef _MSC_VER
+#  pragma warning(pop)
+#endif
 };
 
 OTBMetadata_EXPORT double Ratio(const Duration & lhs, const Duration & rhs);
