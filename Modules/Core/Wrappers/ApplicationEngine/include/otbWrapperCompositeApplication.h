@@ -86,7 +86,7 @@ protected:
    * \param key Identifier associated to the created application
    * \param desc Description of the internal application
    */
-  bool AddApplication(std::string appType, std::string const& key, std::string desc);
+  bool AddApplication(std::string const& appType, std::string const& key, std::string const& desc);
 
   /**
    * Method to remove all internal applications. Application deriving from
@@ -134,7 +134,7 @@ protected:
   /**
    * Get the description of an internal application
    */
-  std::string GetInternalAppDescription(std::string const& id);
+  std::string const& GetInternalAppDescription(std::string const& id) const;
 
   /**
    * Utility function to call Execute() on an internal app and get its output logs

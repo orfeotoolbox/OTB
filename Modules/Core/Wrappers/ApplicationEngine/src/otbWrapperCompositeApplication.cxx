@@ -44,17 +44,24 @@ void CompositeApplication::LinkWatchers(itk::Object* itkNotUsed(caller), const i
   }
 }
 
-bool CompositeApplication::AddApplication(std::string appType, std::string const& key, std::string desc)
+bool CompositeApplication::AddApplication(std::string const& appType, std::string const& key, std::string const& desc)
 {
   if (m_AppContainer.count(key))
   {
     otbAppLogWARNING("The requested identifier for internal application is already used (" << key << ")");
     return false;
   }
-  InternalApplication container;
-  container.App  = ApplicationRegistry::CreateApplication(std::move(appType));
-  container.Desc = std::move(desc);
+  InternalApplication container {
+    .App  = ApplicationRegistry::CreateApplication(appType),
+    .Desc = desc
+  };
+  if (! container.App) {
+    otbAppLogFATAL("Impossible to instanciate the application " << appType << " for key " << key);
+    return false;
+  }
+  
   // Setup logger
+  assert(this->GetLogger());
   container.App->SetLogger(this->GetLogger());
   container.App->AddObserver(AddProcessToWatchEvent(), m_AddProcessCommand.GetPointer());
   m_AppContainer[key] = container;
@@ -153,16 +160,18 @@ Application* CompositeApplication::DecodeKey(std::string& key)
 
 Application* CompositeApplication::GetInternalApplication(std::string const& id)
 {
-  if (!m_AppContainer.count(id))
+  auto app = m_AppContainer.find(id);
+  if (app == m_AppContainer.end())
     otbAppLogFATAL("Unknown internal application : " << id);
-  return m_AppContainer[id].App;
+  return app->second.App;
 }
 
-std::string CompositeApplication::GetInternalAppDescription(std::string const& id)
+std::string const& CompositeApplication::GetInternalAppDescription(std::string const& id) const
 {
-  if (!m_AppContainer.count(id))
+  auto app = m_AppContainer.find(id);
+  if (app == m_AppContainer.end())
     otbAppLogFATAL("Unknown internal application : " << id);
-  return m_AppContainer[id].Desc;
+  return app->second.Desc;
 }
 
 void CompositeApplication::ExecuteInternal(std::string const& key)
