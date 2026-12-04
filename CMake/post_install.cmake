@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2005-2024 Centre National d'Etudes Spatiales (CNES)
+# Copyright (C) 2005-2026 Centre National d'Etudes Spatiales (CNES)
 #
 # This file is part of Orfeo Toolbox
 #
@@ -53,7 +53,7 @@ function(sanitize_system_paths input_file)
           endif()
         endif()
       endforeach()
-      # remove path if needed, add the lib names without "so" extention
+      # remove path if needed, add the lib names without "so" extension
       # and remove duplicates
       if(_to_be_removed)
         list(REMOVE_ITEM extract_str ${_to_be_removed})

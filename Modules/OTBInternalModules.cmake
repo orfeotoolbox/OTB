@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2005-2022 Centre National d'Etudes Spatiales (CNES)
+# Copyright (C) 2005-2026 Centre National d'Etudes Spatiales (CNES)
 #
 # This file is part of Orfeo Toolbox
 #
@@ -53,13 +53,13 @@ list(APPEND otb_internal_groups_repos
 )
 
 list(APPEND otb_internal_groups_git_tag
-    "main" # FeaturesExtraction
-    "main" # Learning
-    "main" # SAR
-    "main" # Segmentation
-    "main" # Hyperspectral
-    "main" # StereoProcessing
-    "main" # Miscellaneous
+    "10.0.0" # FeaturesExtraction
+    "10.0.0" # Learning
+    "10.0.0" # SAR
+    "10.0.0" # Segmentation
+    "10.0.0" # Hyperspectral
+    "10.0.0" # StereoProcessing
+    "10.0.0" # Miscellaneous
     )
 
 list(APPEND otb_internal_groups_get_submodules
@@ -102,7 +102,7 @@ list(LENGTH otb_internal_groups_get_submodules __nb_submodule_settings)
 list(LENGTH otb_internal_groups_desc __nb_docs_desc)
 
 if (NOT (${__nb_internal_groups} EQUAL ${__nb_urls}))
-    message(FATAL_ERROR "There is one P0 remote module name or module url missings, aborting")
+    message(FATAL_ERROR "There is one P0 remote module name or module url missing, aborting")
 endif()
 if (NOT (${__nb_internal_groups} EQUAL ${__nb_branches}))
     message(FATAL_ERROR "There is one P0 remote module name or module branches missing, aborting")

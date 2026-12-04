@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2005-2024 Centre National d'Etudes Spatiales (CNES)
+# Copyright (C) 2005-2026 Centre National d'Etudes Spatiales (CNES)
 #
 # This file is part of Orfeo Toolbox
 #
@@ -45,6 +45,7 @@ list(APPEND GDAL_CONFIG_LIBS
             -DGDAL_USE_SPATIALITE:BOOL=OFF
             -DGDAL_USE_JSONC_INTERNAL:BOOL=ON
             -DGDAL_USE_LERC:BOOL=ON
+            -DGDAL_USE_LIBXML2:BOOL=OFF
             -DGDAL_MEM_ENABLE_OPEN:BOOL=ON)
 
 if (WIN32)

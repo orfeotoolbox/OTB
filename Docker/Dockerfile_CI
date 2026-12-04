@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2005-2024 Centre National d'Etudes Spatiales (CNES)
+# Copyright (C) 2005-2026 Centre National d'Etudes Spatiales (CNES)
 #
 # This file is part of Orfeo Toolbox
 #
@@ -17,19 +17,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-FROM ubuntu:22.04
-ARG OTB_RELEASE=9.0.0
+FROM ubuntu:24.04
+ARG OTB_RELEASE=10.0.0
 
 # Install system dependencies
 COPY Docker/system-dependencies.txt .
-COPY OTB-$OTB_RELEASE-Linux.tar.gz .
+RUN mkdir -p /app
+COPY OTB-$OTB_RELEASE-Linux.tar.gz /app
 RUN apt-get update -y \
  && apt-get upgrade -y \
  && cat system-dependencies.txt | DEBIAN_FRONTEND=noninteractive xargs apt-get install -y --no-install-recommends \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/* system-dependencies.txt
 
-RUN tar xvf OTB-$OTB_RELEASE-Linux.tar.gz --one-top-level="/app/otb" \
+RUN cd /app && \
+tar -xvf OTB-$OTB_RELEASE-Linux.tar.gz --one-top-level="otb" \
 && rm OTB-$OTB_RELEASE-Linux.tar.gz
 
 # Persistent env

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2005-2024 Centre National d'Etudes Spatiales (CNES)
+# Copyright (C) 2005-2026 Centre National d'Etudes Spatiales (CNES)
 #
 # This file is part of Orfeo Toolbox
 #
@@ -30,7 +30,7 @@ list(APPEND _depends_of "OTBVectorDataBase"
                         "OTBMetadata"
 )
 
-# Controled in cmake option and declared by
+# Controlled in cmake option and declared by
 # otb_module_activation_option in ThirdParty/libkml
 if (OTB_USE_LIBKML)
   list(APPEND _depends_of "OTBIOKML")
