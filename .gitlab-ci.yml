@@ -532,7 +532,7 @@ update-archive:
 
 release-docker:
   image:
-      name: gcr.io/kaniko-project/executor:debug
+      name: registry.gitlab.com/gitlab-ci-utils/container-images/kaniko:debug
       entrypoint: [""]
   stage: docker
   rules:
