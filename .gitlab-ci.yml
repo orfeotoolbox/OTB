@@ -118,8 +118,7 @@ stages:
   variables:
     CI_SKIP_TESTING: "ON"
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" &&
-          $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^release-[0-9]+\.[0-9]+$/
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   stage: build
   artifacts:
     when: always
