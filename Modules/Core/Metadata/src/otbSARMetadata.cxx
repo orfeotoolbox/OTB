@@ -477,10 +477,10 @@ void InfoSceneCoord::ToKeywordlist(MetaData::Keywordlist &kwl, const std::string
     kwl.emplace(prefix + "AzimuthTime",     oss.str());
   }
 
-  auto serialize = [&](auto const name, auto const& data) {
+  auto serialize = [&](std::string && name, auto const& data) {
     if (data)
     {
-      kwl.emplace(prefix + name, to_string_with_precision(*data));
+      kwl.emplace(std::move(name), to_string_with_precision(*data));
     }
   };
   serialize(prefix + "referenceRow",    referenceRow);
