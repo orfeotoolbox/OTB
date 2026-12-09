@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -18,11 +18,15 @@
  * limitations under the License.
  */
 
-#if defined(_MSC_VER)
-#pragma warning(disable : 4786)
+#if   defined(__GNUC__)
+#  pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#elif defined(_MSC_VER)
+#  pragma warning(disable : 4786)
+#  pragma warning(disable : 4996)  // Yes we still test deprecated functions
 #endif
 
 #include "otbWrapperParameterKey.h"
+#include "itkMacro.h"
 #include <iostream>
 
 int otbWrapperParameterKey(int itkNotUsed(argc), char* itkNotUsed(argv)[])

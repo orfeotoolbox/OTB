@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -57,15 +57,16 @@ InputVectorDataParameter::Pointer& InputVectorDataListParameter::FromVectorData(
 }
 
 /*****************************************************************************/
-InputVectorDataListParameter::InputVectorDataListParameter() : m_VectorDataList(VectorDataListType::New())
+InputVectorDataListParameter::InputVectorDataListParameter(
+    Parameter::Info info
+)
+: ParameterList(std::move(info))
+, m_VectorDataList(VectorDataListType::New())
 {
-  SetName("Input VectorData List");
-  SetKey("vdList");
-}
-
-/*****************************************************************************/
-InputVectorDataListParameter::~InputVectorDataListParameter()
-{
+  if (GetName().empty())
+    SetName("Input VectorData List");
+  if (GetKey().empty())
+    SetKey("vdList");
 }
 
 /*****************************************************************************/
@@ -85,7 +86,7 @@ VectorDataListType* InputVectorDataListParameter::GetVectorDataList()
 }
 
 /*****************************************************************************/
-const VectorDataType* InputVectorDataListParameter::GetNthVectorData(std::size_t i)
+const VectorDataType* InputVectorDataListParameter::GetNthVectorData(std::size_t i) const
 {
   assert(i < m_Parameters.size());
   assert(!m_Parameters[i].IsNull());
@@ -102,7 +103,7 @@ void InputVectorDataListParameter::SetVectorDataList(VectorDataListType* vdList)
 
   SetObjectList(*m_VectorDataList, *vdList,
                 //
-                [this](auto p, auto vd) -> auto { this->FromVectorData(p, vd); },
+                [this](auto &p, auto vd) -> auto { this->FromVectorData(p, vd); },
                 //
                 [](auto p) -> auto {
                   assert(p);

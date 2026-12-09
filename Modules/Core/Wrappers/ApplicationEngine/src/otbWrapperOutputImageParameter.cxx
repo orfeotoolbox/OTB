@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -54,17 +54,19 @@ template <>
 void OutputImageParameter::SwitchInput(UInt8RGBImageType*);
 
 
-OutputImageParameter::OutputImageParameter()
-  : m_PixelType(ImagePixelType_float)
-  , m_DefaultPixelType(ImagePixelType_float)
-  , m_RAMValue(0)
+OutputImageParameter::OutputImageParameter(
+    Parameter::Info info
+)
+: Parameter(std::move(info))
+, m_PixelType(ImagePixelType_float)
+, m_DefaultPixelType(ImagePixelType_float)
+, m_RAMValue(0)
 {
-  SetName("Output Image");
-  SetKey("out");
-}
+  if (GetName().empty())
+    SetName("Output Image");
 
-OutputImageParameter::~OutputImageParameter()
-{
+  if (GetKey().empty())
+    SetKey("out");
 }
 
 std::string OutputImageParameter::ConvertPixelTypeToString(ImagePixelType type)
@@ -365,14 +367,9 @@ void OutputImageParameter::SwitchInput(UInt8RGBImageType* img)
   }
 }
 
-void OutputImageParameter::SetFileName(const char* filename)
+void OutputImageParameter::SetFileName(std::string filename)
 {
-  this->SetFileName(std::string(filename));
-}
-
-void OutputImageParameter::SetFileName(const std::string& filename)
-{
-  m_FileName = filename;
+  m_FileName = std::move(filename);
   SetActive(true);
 }
 

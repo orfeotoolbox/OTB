@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -38,17 +38,18 @@ class OTBApplicationEngine_EXPORT OutputFilenameParameter : public Parameter
 {
 public:
   /** Standard class typedef */
-  typedef OutputFilenameParameter       Self;
-  typedef StringParameter               Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = OutputFilenameParameter;
+  using Superclass   = StringParameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(OutputFilenameParameter, Parameter);
 
+  static constexpr auto Type = ParameterType_OutputFilename;
 
   bool HasValue() const override
   {
@@ -59,7 +60,7 @@ public:
   otbGetObjectMemberConstMacro(StringParam, Value, std::string);
 
   // Set Value
-  virtual void SetValue(const std::string value)
+  virtual void SetValue(const std::string& value)
   {
     itkDebugMacro("setting member m_StringParam to " << value);
     this->m_StringParam->SetValue(value);
@@ -75,7 +76,7 @@ public:
 
   ParameterType GetType() const override
   {
-    return ParameterType_OutputFilename;
+    return Type;
   }
 
   std::string ToString() const override
@@ -90,24 +91,21 @@ public:
 
 protected:
   /** Constructor */
-  OutputFilenameParameter()
+  OutputFilenameParameter(Info info = Info{})
+  : Parameter(std::move(info))
   {
     // Initialize the String Parameter
-    m_StringParam = StringParameter::New();
+    m_StringParam = StringParameter::New(m_Info);
   }
 
   /** Destructor */
-  ~OutputFilenameParameter() override
-  {
-  }
+  ~OutputFilenameParameter() override = default;
 
 private:
   OutputFilenameParameter(const OutputFilenameParameter&) = delete;
-  void operator                                           =(const OutputFilenameParameter&); // purposely not
-  // implemented
+  void operator=(const OutputFilenameParameter&) = delete;
 
   StringParameter::Pointer m_StringParam;
-
 }; // End class Parameter
 
 } // End namespace Wrapper

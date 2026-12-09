@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -38,17 +38,18 @@ class OTBApplicationEngine_EXPORT InputFilenameParameter : public Parameter
 {
 public:
   /** Standard class typedef */
-  typedef InputFilenameParameter        Self;
-  typedef StringParameter               Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = InputFilenameParameter;
+  using Superclass   = StringParameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(InputFilenameParameter, Parameter);
 
+  static constexpr auto Type = ParameterType_InputFilename;
 
   bool HasValue() const override
   {
@@ -59,7 +60,7 @@ public:
   otbGetObjectMemberConstMacro(StringParam, Value, std::string);
 
   // Set Value
-  virtual void SetValue(const std::string value)
+  virtual void SetValue(const std::string& value)
   {
     itkDebugMacro("setting member m_StringParam to " << value);
     this->m_StringParam->SetValue(value);
@@ -73,9 +74,9 @@ public:
     m_StringParam->ClearValue();
   }
 
-  virtual ParameterType GetType() const override
+  ParameterType GetType() const override
   {
-    return ParameterType_InputFilename;
+    return Type;
   }
 
   std::string ToString() const override
@@ -90,23 +91,21 @@ public:
 
 protected:
   /** Constructor */
-  InputFilenameParameter()
+  InputFilenameParameter(Info info = Info{})
+  : Parameter(std::move(info))
   {
     // Initialize the String Parameter
-    m_StringParam = StringParameter::New();
+    m_StringParam = StringParameter::New(m_Info);
   }
 
   /** Destructor */
-  ~InputFilenameParameter() override
-  {
-  }
+  ~InputFilenameParameter() override = default;
 
 private:
   InputFilenameParameter(const InputFilenameParameter&) = delete;
   void operator=(const InputFilenameParameter&) = delete;
 
   StringParameter::Pointer m_StringParam;
-
 }; // End class Parameter
 
 } // End namespace Wrapper

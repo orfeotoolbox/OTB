@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -23,6 +23,7 @@
 
 #include "otbVectorDataFileReader.h"
 #include "otbWrapperParameter.h"
+#include "otbNewMacro.h"
 #include <string>
 
 namespace otb
@@ -39,23 +40,25 @@ class OTBApplicationEngine_EXPORT InputVectorDataParameter : public Parameter
 {
 public:
   /** Standard class typedef */
-  typedef InputVectorDataParameter      Self;
-  typedef Parameter                     Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = InputVectorDataParameter;
+  using Superclass   = Parameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(InputVectorDataParameter, Parameter);
 
-  typedef double CoordinatePrecisionType;
-  typedef double ValuePrecisionType;
-  typedef otb::VectorData<CoordinatePrecisionType, 2, ValuePrecisionType> VectorDataType;
+  static constexpr auto Type = ParameterType_InputVectorData;
+
+  using CoordinatePrecisionType = double;
+  using ValuePrecisionType      = double;
+  using VectorDataType          = otb::VectorData<CoordinatePrecisionType, 2, ValuePrecisionType>;
 
   /** Set value from filename */
-  bool SetFromFileName(const std::string& filename);
+  bool SetFromFileName(std::string filename);
   itkGetConstReferenceMacro(FileName, std::string);
 
   const VectorDataType* GetVectorData() const;
@@ -69,7 +72,7 @@ public:
 
   ParameterType GetType() const override
   {
-    return ParameterType_InputVectorData;
+    return Type;
   }
 
   std::string ToString() const override
@@ -84,18 +87,18 @@ public:
 
 protected:
   /** Constructor */
-  InputVectorDataParameter();
+  InputVectorDataParameter(Info info = Info{});
 
   /** Destructor */
-  ~InputVectorDataParameter() override;
+  ~InputVectorDataParameter() override = default;
 
-  typedef otb::VectorDataFileReader<VectorDataType> VectorDataFileReaderType;
-  VectorDataType::Pointer                           m_VectorData;
-  VectorDataFileReaderType::Pointer                 m_Reader;
+  using VectorDataFileReaderType = otb::VectorDataFileReader<VectorDataType>;
 
-  std::string m_FileName;
+  VectorDataType::Pointer           m_VectorData;
+  VectorDataFileReaderType::Pointer m_Reader;
 
-  std::string m_PreviousFileName;
+  std::string                       m_FileName;
+  std::string                       m_PreviousFileName;
 
 private:
   InputVectorDataParameter(const Parameter&) = delete;

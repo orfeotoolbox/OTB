@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -28,8 +28,6 @@
 
 namespace otb
 {
-
-
 namespace Wrapper
 {
 
@@ -42,16 +40,18 @@ class OTBApplicationEngine_EXPORT InputImageListParameter : public ParameterList
 {
 public:
   /** Standard class typedef */
-  typedef InputImageListParameter            Self;
-  typedef ParameterList<InputImageParameter> Superclass;
-  typedef itk::SmartPointer<Self>            Pointer;
-  typedef itk::SmartPointer<const Self>      ConstPointer;
+  using Self         = InputImageListParameter;
+  using Superclass   = ParameterList<InputImageParameter>;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(InputImageListParameter, ParameterList);
+
+  static constexpr auto Type = ParameterType_InputImageList;
 
   /** Get one list of the stored image. WARNING : if the parameter list changes,
    *  the returned image list may become obsolete. You should call
@@ -85,15 +85,15 @@ public:
 
   ParameterType GetType() const override
   {
-    return ParameterType_InputImageList;
+    return Type;
   }
 
 protected:
   /** Constructor */
-  InputImageListParameter();
+  InputImageListParameter(Info info = Info{});
 
   /** Destructor */
-  ~InputImageListParameter() override;
+  ~InputImageListParameter() override = default;
 
   //
   // Private methods.
@@ -111,10 +111,9 @@ private:
   FloatVectorImageListType::Pointer m_ImageList;
 
 
-}; // End class InputImage Parameter
+}; // End class InputImageListParameter
 
 } // End namespace Wrapper
-
 } // End namespace otb
 
 #endif

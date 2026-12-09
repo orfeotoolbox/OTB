@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -23,6 +23,7 @@
 
 #include "otbWrapperParameter.h"
 #include "otbAlgoClamp.h"
+#include "otbNewMacro.h"
 #include "itkNumericTraits.h"
 #include <boost/optional.hpp>
 
@@ -30,6 +31,7 @@ namespace otb
 {
 namespace Wrapper
 {
+
 /** \class NumericalParameter
  *  \brief This class represents a numerical parameter
  *
@@ -40,13 +42,13 @@ class ITK_ABI_EXPORT NumericalParameter : public Parameter
 {
 public:
   /** Standard class typedef */
-  typedef NumericalParameter            Self;
-  typedef Parameter                     Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = NumericalParameter;
+  using Superclass   = Parameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Typedef of the scalar type */
-  typedef T ScalarType;
+  using ScalarType   = T;
 
   /** Implement the reset method (replace value by default value) */
   void Reset() override
@@ -68,6 +70,7 @@ public:
 
   void SetValue(const std::string& valueStr)
   {
+    // TODO: don't use atof!!
     ScalarType value = static_cast<ScalarType>(atof(valueStr.c_str()));
     SetValue(value);
   }
@@ -156,27 +159,22 @@ public:
 
 protected:
   /** Constructor */
-  NumericalParameter()
-    : m_DefaultValue(itk::NumericTraits<T>::Zero), m_MinimumValue(itk::NumericTraits<T>::NonpositiveMin()), m_MaximumValue(itk::NumericTraits<T>::max())
-  {
-  }
+  using Parameter::Parameter;
 
   /** Destructor */
-  ~NumericalParameter() override
-  {
-  }
+  ~NumericalParameter() override = default;
 
   /** Value */
   boost::optional<T> m_Value;
 
   /** Default value (when applicable) */
-  ScalarType m_DefaultValue;
+  ScalarType m_DefaultValue = itk::NumericTraits<T>::Zero;
 
   /** Minimum value */
-  ScalarType m_MinimumValue;
+  ScalarType m_MinimumValue = itk::NumericTraits<T>::NonpositiveMin();
 
   /** Maximum value */
-  ScalarType m_MaximumValue;
+  ScalarType m_MaximumValue = itk::NumericTraits<T>::max();
 
 private:
   NumericalParameter(const Parameter&) = delete;
@@ -184,75 +182,94 @@ private:
 
 }; // End class Numerical Parameter
 
+
 class OTBApplicationEngine_EXPORT FloatParameter : public NumericalParameter<float>
 {
 public:
   /** Standard class typedef */
-  typedef FloatParameter                Self;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = FloatParameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
-  itkNewMacro(Self);
+  otbNewMacro(Self);
   itkTypeMacro(NumericalParameter, Parameter);
+
+  static constexpr auto Type = ParameterType_Float;
 
   ParameterType GetType() const override
   {
-    return ParameterType_Float;
+    return Type;
   }
 
   void FromFloat(float value) override
   {
     SetValue(value);
   }
+
+protected:
+  using NumericalParameter::NumericalParameter;
 };
+
 
 class OTBApplicationEngine_EXPORT DoubleParameter : public NumericalParameter<double>
 {
 public:
   /** Standard class typedef */
-  typedef DoubleParameter                Self;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = DoubleParameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
-  itkNewMacro(Self);
+  otbNewMacro(Self);
   itkTypeMacro(NumericalParameter, Parameter);
+
+  static constexpr auto Type = ParameterType_Double;
 
   ParameterType GetType() const override
   {
-    return ParameterType_Double;
+    return Type;
   }
 
   void FromDouble(double value) override
   {
     SetValue(value);
   }
+
+protected:
+  using NumericalParameter::NumericalParameter;
 };
+
 
 class OTBApplicationEngine_EXPORT IntParameter : public NumericalParameter<int>
 {
 public:
   /** Standard class typedef */
-  typedef IntParameter                  Self;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = IntParameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
-  itkNewMacro(Self);
+  otbNewMacro(Self);
   itkTypeMacro(NumericalParameter, Parameter);
+
+  static constexpr auto Type = ParameterType_Int;
 
   ParameterType GetType() const override
   {
-    return ParameterType_Int;
+    return Type;
   }
+
+protected:
+  using NumericalParameter::NumericalParameter;
 };
+
 
 class OTBApplicationEngine_EXPORT RAMParameter : public NumericalParameter<unsigned int>
 {
 public:
   /** Standard class typedef */
-  typedef RAMParameter                  Self;
-  typedef Parameter                     Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = RAMParameter;
+  using Superclass   = Parameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
   itkNewMacro(Self);
@@ -260,32 +277,38 @@ public:
   /** RTTI support */
   itkTypeMacro(RAMParameter, Parameter);
 
+  static constexpr auto Type = ParameterType_RAM;
+
   ParameterType GetType() const override
   {
-    return ParameterType_RAM;
+    return Type;
   }
 
   /** Constructor */
-  RAMParameter() : NumericalParameter<unsigned int>()
+  RAMParameter() : NumericalParameter<unsigned int>(
+      {
+      .key="ram",
+      .name="RAM",
+      .description="Set the maximum of available memory for the pipeline execution in mega bytes (optional, 256 by default)."
+      })
   {
-    this->SetName("RAM");
-    this->SetDescription("Set the maximum of available memory for the pipeline execution in mega bytes (optional, 256 by default).");
-    this->SetKey("ram");
-
     // 0 RAM is not allowed, make the minimum to 1 by default
     this->SetMinimumValue(1);
   }
 };
 
+
 class OTBApplicationEngine_EXPORT RadiusParameter : public IntParameter
 {
 public:
-  typedef RadiusParameter               Self;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = RadiusParameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
-  itkNewMacro(Self);
+  otbNewMacro(Self);
   itkTypeMacro(RadiusParameter, Parameter);
+
+  static constexpr auto Type = ParameterType_Radius;
 
   bool HasValue() const override
   {
@@ -294,15 +317,19 @@ public:
 
   ParameterType GetType() const override
   {
-    return ParameterType_Radius;
+    return Type;
   }
 
 protected:
-  RadiusParameter()
+  RadiusParameter(Info info = Info{})
+  : IntParameter(std::move(info))
   {
-    this->SetName("Radius");
-    this->SetKey("r");
-    this->SetDescription("Radius in pixels");
+    if (GetName().empty())
+      SetName("Radius");
+    if (GetKey().empty())
+      SetKey("r");
+    if (GetDescription().empty())
+      SetDescription("Radius in pixels");
   }
 };
 

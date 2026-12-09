@@ -51,6 +51,7 @@ otbVectorImageFileReaderWriterTest.cxx
 otbIntImageIOTest.cxx
 otbPNGIndexedNbBandsTest.cxx
 otbImageFileReaderTest.cxx
+otbImageFileReaderPoliciesTest.cxx
 otbVectorImageFileWriterTestWithoutInput.cxx
 otbWritingComplexDataWithComplexImageTest.cxx
 otbStreamingImageFileWriterWithFilterTest.cxx
@@ -504,6 +505,73 @@ otb_add_test(NAME ioTvImageFileReaderPDS2TIFF COMMAND otbImageIOTestDriver
   otbImageFileReaderTest
   ${INPUTDATA}/pdsImage.img
   ${TEMP}/ioTvImageFileReaderPDS2TIFF.tif)
+
+otb_add_test(NAME ioTvImageFileReaderPolicyStreamRemainder
+  # This test requires some conversion on the bands. For instance,
+  # transforming from a 4 bands image to the 1 band image
+  COMMAND otbImageIOTestDriver --compare-image ${EPSILON_9} ${INPUTDATA}/anaglyphInput1.tif?&bands=1 ${TEMP}/ioImageFileReaderSplit500.tiff
+  otbImageFileReader_StreamedReadingPolicy_Test
+  # We take band1 in order to avoid grayscale computation from the original 3 bands
+  ${INPUTDATA}/anaglyphInput1.tif?&bands=1
+  ${TEMP}/ioImageFileReaderSplit500.tiff
+  # Input image has a height of 1056px, 500 is not a divider
+  500)
+
+otb_add_test(NAME ioTvImageFileReaderPolicyStreamMultiple
+  # This test requires some conversion on the bands. For instance,
+  # transforming from a 4 bands image to the 1 band image
+  COMMAND otbImageIOTestDriver --compare-image ${EPSILON_9} ${INPUTDATA}/anaglyphInput1.tif?&bands=1 ${TEMP}/ioImageFileReaderSplit264.tiff
+  otbImageFileReader_StreamedReadingPolicy_Test
+  # We take band1 in order to avoid grayscale computation from the original 3 bands
+  ${INPUTDATA}/anaglyphInput1.tif?&bands=1
+  ${TEMP}/ioImageFileReaderSplit264.tiff
+  # Input image has a height of 1056px, 264 is a divider
+  264)
+
+otb_add_test(NAME ioTvImageFileReaderPolicyBuffered4Splits
+  # This test requires some conversion on the bands. For instance,
+  # transforming from a 4 bands image to the 1 band image
+  COMMAND otbImageIOTestDriver
+  --compare-image ${EPSILON_9} ${BASELINE}/anaglyphInput1Band1Mean5.tif ${TEMP}/ioImageFileReaderSplit541.tiff
+  otbImageFileReader_BufferedReadingPolicy_Test
+  # We take band1 in order to avoid grayscale computation from the original 3 bands
+  ${INPUTDATA}/anaglyphInput1.tif?&bands=1
+  ${TEMP}/ioImageFileReaderSplit541.tiff
+  # Input image has a height of 1056px, 264 is a divider
+  5  # radius
+  4  # nb strips
+  1  # buffering of intersecting input requested regions
+)
+
+otb_add_test(NAME ioTvImageFileReaderPolicyBuffered8Splits
+  # This test requires some conversion on the bands. For instance,
+  # transforming from a 4 bands image to the 1 band image
+  COMMAND otbImageIOTestDriver
+  --compare-image ${EPSILON_9} ${BASELINE}/anaglyphInput1Band1Mean5.tif ${TEMP}/ioImageFileReaderSplit581.tiff
+  otbImageFileReader_BufferedReadingPolicy_Test
+  # We take band1 in order to avoid grayscale computation from the original 3 bands
+  ${INPUTDATA}/anaglyphInput1.tif?&bands=1
+  ${TEMP}/ioImageFileReaderSplit581.tiff
+  # Input image has a height of 1056px, 264 is a divider
+  5  # radius
+  8  # nb strips
+  1  # buffering of intersecting input requested regions
+)
+
+otb_add_test(NAME ioTvImageFileReaderPolicyBufferedDisabled
+  # This test requires some conversion on the bands. For instance,
+  # transforming from a 4 bands image to the 1 band image
+  COMMAND otbImageIOTestDriver
+  --compare-image ${EPSILON_9} ${BASELINE}/anaglyphInput1Band1Mean5.tif ${TEMP}/ioImageFileReaderSplit580.tiff
+  otbImageFileReader_BufferedReadingPolicy_Test
+  # We take band1 in order to avoid grayscale computation from the original 3 bands
+  ${INPUTDATA}/anaglyphInput1.tif?&bands=1
+  ${TEMP}/ioImageFileReaderSplit580.tiff
+  # Input image has a height of 1056px, 264 is a divider
+  5  # radius
+  8  # nb strips
+  0  # no buffering of intersecting input requested regions
+)
 
 otb_add_test(NAME ioTvWritingComplexDataWithComplexImage COMMAND otbImageIOTestDriver
   --compare-image ${EPSILON_9}

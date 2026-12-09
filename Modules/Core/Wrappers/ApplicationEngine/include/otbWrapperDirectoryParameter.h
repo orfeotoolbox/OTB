@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -40,16 +40,18 @@ class OTBApplicationEngine_EXPORT DirectoryParameter : public Parameter
 {
 public:
   /** Standard class typedef */
-  typedef DirectoryParameter            Self;
-  typedef Parameter                     Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = DirectoryParameter;
+  using Superclass   = Parameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(DirectoryParameter, Parameter);
+
+  static constexpr auto Type = ParameterType_Directory;
 
   bool HasValue() const override
   {
@@ -76,9 +78,9 @@ public:
   // GetActive method
   otbGetObjectMemberConstMacro(StringParam, Active, bool);
 
-  virtual ParameterType GetType() const override
+  ParameterType GetType() const override
   {
-    return ParameterType_Directory;
+    return Type;
   }
 
   std::string ToString() const override
@@ -93,23 +95,20 @@ public:
 
 protected:
   /** Constructor */
-  DirectoryParameter()
+  DirectoryParameter(Info info = Info{})
+  : Parameter(std::move(info))
   {
-    m_StringParam = StringParameter::New();
+    m_StringParam = StringParameter::New(m_Info);
   }
 
   /** Destructor */
-  ~DirectoryParameter() override
-  {
-  }
+  ~DirectoryParameter() override = default;
 
 private:
   DirectoryParameter(const DirectoryParameter&) = delete;
-  void operator                                 =(const DirectoryParameter&); // purposely not
-  // implemented
+  void operator=(const DirectoryParameter&) = delete;
 
   StringParameter::Pointer m_StringParam;
-
 }; // End class Parameter
 
 } // End namespace Wrapper

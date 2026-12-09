@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -21,12 +21,11 @@
 #ifndef otbWrapperOutputImageParameter_h
 #define otbWrapperOutputImageParameter_h
 
-//#include "otbVectorImage.h"
 #include "itkImageBase.h"
 #include "otbWrapperParameter.h"
-#include "otbImageFileWriter.h"
-#include <string>
 #include "otbMultiImageFileWriter.h"
+#include "otbNewMacro.h"
+#include <string>
 
 namespace otb
 {
@@ -42,16 +41,18 @@ class OTBApplicationEngine_EXPORT OutputImageParameter : public Parameter
 {
 public:
   /** Standard class typedef */
-  typedef OutputImageParameter          Self;
-  typedef Parameter                     Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = OutputImageParameter;
+  using Superclass   = Parameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(OutputImageParameter, Parameter);
+
+  static constexpr auto Type = ParameterType_OutputImage;
 
   /** Set the value */
   itkSetObjectMacro(Image, ImageBaseType);
@@ -96,8 +97,7 @@ public:
   /** Return true if a filename is set */
   bool HasValue() const override;
 
-  void SetFileName(const char* filename);
-  void SetFileName(const std::string& filename);
+  void SetFileName(std::string filename);
 
   itkGetStringMacro(FileName);
 
@@ -112,7 +112,7 @@ public:
 
   ParameterType GetType() const override
   {
-    return ParameterType_OutputImage;
+    return Type;
   }
 
   std::string ToString() const override
@@ -127,9 +127,9 @@ public:
 
 protected:
   /** Constructor */
-  OutputImageParameter();
+  OutputImageParameter(Info info = Info{});
   /** Destructor */
-  ~OutputImageParameter() override;
+  ~OutputImageParameter() override = default;
 
 private:
   OutputImageParameter(const Parameter&) = delete;

@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -43,7 +43,7 @@ InputImageParameter::Pointer InputImageListParameter::FromImage(ImageBaseType* i
 {
   assert(image != nullptr);
 
-  InputImageParameter::Pointer p(InputImageParameter::New());
+  InputImageParameter::Pointer p(InputImageParameter::New(this->m_Info));
 
   return FromImage(p, image);
 }
@@ -52,7 +52,7 @@ InputImageParameter::Pointer InputImageListParameter::FromImage(ImageBaseType* i
 InputImageParameter::Pointer& InputImageListParameter::FromImage(InputImageParameter::Pointer& parameter, ImageBaseType* image)
 {
   return FromData(parameter, image,
-                  [](auto p, auto i) -> void {
+                  [](auto &p, auto i) -> void {
                     assert(p);
 
                     p->SetImage(i);
@@ -62,17 +62,18 @@ InputImageParameter::Pointer& InputImageListParameter::FromImage(InputImageParam
 
 
 /*****************************************************************************/
-InputImageListParameter::InputImageListParameter() : m_ImageList(FloatVectorImageListType::New())
+InputImageListParameter::InputImageListParameter(
+    Parameter::Info info
+)
+: ParameterList(std::move(info))
+, m_ImageList(FloatVectorImageListType::New())
 {
-  SetName("Input Image List");
-  SetKey("inList");
+  if (GetName().empty())
+    SetName("Input Image List");
+  if (GetKey().empty())
+    SetKey("inList");
 }
 
-
-/*****************************************************************************/
-InputImageListParameter::~InputImageListParameter()
-{
-}
 
 /*****************************************************************************/
 const FloatVectorImageListType* InputImageListParameter::GetImageList() const
@@ -115,7 +116,8 @@ void InputImageListParameter::SetImageList(FloatVectorImageListType* imList)
   assert(imList != nullptr);
   assert(!m_ImageList.IsNull());
 
-  SetObjectList(*m_ImageList, *imList, [this](auto p, auto image) -> auto { this->FromImage(p, image); },
+  SetObjectList(*m_ImageList, *imList,
+                [this](auto &p, auto image) -> auto { this->FromImage(p, image); },
                 //
                 [](auto p) -> auto {
                   assert(p);

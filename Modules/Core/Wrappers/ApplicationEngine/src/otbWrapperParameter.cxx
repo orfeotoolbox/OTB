@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 
 #include "otbWrapperParameter.h"
 
@@ -27,45 +26,51 @@ namespace otb
 namespace Wrapper
 {
 
-// TODO: Constructor/destructor
-Parameter::Parameter()
-  : m_Name(), m_Description(), m_Key(), m_Mandatory(true), m_Active(false), m_UserValue(false), m_UserLevel(UserLevel_Basic), m_Role(Role_Input), m_Root(this)
+Parameter::Parameter(Parameter::Info info)
+: m_Info(std::move(info))
+, m_Mandatory(true)
+, m_Active(false)
+, m_UserValue(false)
+, m_UserLevel(UserLevel_Basic)
+, m_Role(Role_Input)
+, m_Root(this)
+// , m_Root(info.root ? info.root : this)
 {
 }
 
 /** Set/get the parameter name */
-void Parameter::SetName(const std::string& name)
+void Parameter::SetName(std::string name)
 {
-  m_Name = name;
+  m_Info.name = std::move(name);
   this->Modified();
 }
 
-const char* Parameter::GetName() const
+std::string const& Parameter::GetName() const
 {
-  return this->m_Name.c_str();
+  return this->m_Info.name;
 }
 
 /** Set/get the parameter description */
-void Parameter::SetDescription(const std::string& description)
+void Parameter::SetDescription(std::string description)
 {
-  m_Description = description;
+  m_Info.description = std::move(description);
   this->Modified();
 }
 
 const std::string& Parameter::GetDescription() const
 {
-  return m_Description;
+  return m_Info.description;
 }
 
 /** Set/get the parameter key */
-void Parameter::SetKey(const std::string& key)
+void Parameter::SetKey(std::string key)
 {
-  m_Key = key;
+  m_Info.key = std::move(key);
   this->Modified();
 }
-const char* Parameter::GetKey() const
+std::string const& Parameter::GetKey() const
 {
-  return this->m_Key.c_str();
+  return this->m_Info.key;
 }
 
 /** Set the parameter Mandatory flag */

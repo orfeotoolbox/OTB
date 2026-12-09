@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -21,9 +21,6 @@
 #include "otbWrapperStringListParameter.h"
 
 
-#include "otbCast.h"
-
-
 namespace otb
 {
 
@@ -32,18 +29,14 @@ namespace Wrapper
 
 
 /*****************************************************************************/
-StringListParameter::StringListParameter()
+StringListParameter::StringListParameter(Info info)
+: ParameterList(std::move(info))
 {
-  SetName("String List");
-  SetKey("strList");
+  if (GetName().empty())
+    SetName("String List");
+  if (GetKey().empty())
+    SetKey("strList");
 }
-
-
-/*****************************************************************************/
-StringListParameter::~StringListParameter()
-{
-}
-
 
 /*****************************************************************************/
 void StringListParameter::SetValue(const StringListInterface::StringVector& strings)

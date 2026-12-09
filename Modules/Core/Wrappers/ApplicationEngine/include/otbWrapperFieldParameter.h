@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -23,6 +23,7 @@
 
 #include <string>
 #include "otbWrapperListViewParameter.h"
+#include "otbNewMacro.h"
 
 namespace otb
 {
@@ -39,22 +40,24 @@ class OTBApplicationEngine_EXPORT FieldParameter : public ListViewParameter
 {
 public:
   /** Standard class typedef */
-  typedef FieldParameter                Self;
-  typedef ListViewParameter               Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = FieldParameter;
+  using Superclass   = ListViewParameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(FieldParameter, ListViewParameter);
 
-  typedef std::vector<OGRFieldType> TypeFilterType;
+  static constexpr auto Type = ParameterType_Field;
+
+  using TypeFilterType = std::vector<OGRFieldType>;
 
   ParameterType GetType() const override
   {
-    return ParameterType_Field;
+    return Type;
   }
 
   /** Set vector data name from which we choose the fields */
@@ -83,12 +86,12 @@ public:
 
 protected:
   /** Constructor */
-  FieldParameter() = default;
+  using ListViewParameter::ListViewParameter;
 
   /** Destructor */
   ~FieldParameter() override = default;
 
-  std::string m_VectorData;
+  std::string    m_VectorData;
   TypeFilterType m_TypeFilter;
 
 private:

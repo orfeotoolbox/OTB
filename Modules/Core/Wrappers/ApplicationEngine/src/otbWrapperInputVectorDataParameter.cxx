@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -26,24 +26,23 @@ namespace otb
 namespace Wrapper
 {
 
-InputVectorDataParameter::InputVectorDataParameter()
+InputVectorDataParameter::InputVectorDataParameter(Parameter::Info info)
+: Parameter(std::move(info))
 {
-  this->SetName("Input VectorData");
-  this->SetKey("in");
+  if (GetName().empty())
+    this->SetName("Input VectorData");
+  if (GetKey().empty())
+    this->SetKey("in");
   this->ClearValue();
 }
 
-InputVectorDataParameter::~InputVectorDataParameter()
-{
-}
-
-bool InputVectorDataParameter::SetFromFileName(const std::string& filename)
+bool InputVectorDataParameter::SetFromFileName(std::string filename)
 {
   // First clear previous file chosen
   this->ClearValue();
 
   // No file existence is done here :
-  m_FileName = filename;
+  m_FileName = std::move(filename);
   SetActive(true);
 
   return true;

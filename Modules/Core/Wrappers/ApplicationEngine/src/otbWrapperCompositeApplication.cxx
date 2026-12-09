@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -36,10 +36,6 @@ CompositeApplication::CompositeApplication()
   m_AddProcessCommand->SetCallbackFunction(this, &CompositeApplication::LinkWatchers);
 }
 
-CompositeApplication::~CompositeApplication()
-{
-}
-
 void CompositeApplication::LinkWatchers(itk::Object* itkNotUsed(caller), const itk::EventObject& event)
 {
   if (typeid(AddProcessToWatchEvent) == typeid(event))
@@ -48,17 +44,24 @@ void CompositeApplication::LinkWatchers(itk::Object* itkNotUsed(caller), const i
   }
 }
 
-bool CompositeApplication::AddApplication(std::string appType, std::string key, std::string desc)
+bool CompositeApplication::AddApplication(std::string const& appType, std::string const& key, std::string const& desc)
 {
   if (m_AppContainer.count(key))
   {
     otbAppLogWARNING("The requested identifier for internal application is already used (" << key << ")");
     return false;
   }
-  InternalApplication container;
-  container.App  = ApplicationRegistry::CreateApplication(appType);
-  container.Desc = desc;
+  InternalApplication container {
+    .App  = ApplicationRegistry::CreateApplication(appType),
+    .Desc = desc
+  };
+  if (! container.App) {
+    otbAppLogFATAL("Impossible to instanciate the application " << appType << " for key " << key);
+    return false;
+  }
+  
   // Setup logger
+  assert(this->GetLogger());
   container.App->SetLogger(this->GetLogger());
   container.App->AddObserver(AddProcessToWatchEvent(), m_AddProcessCommand.GetPointer());
   m_AppContainer[key] = container;
@@ -70,10 +73,10 @@ void CompositeApplication::ClearApplications()
   m_AppContainer.clear();
 }
 
-bool CompositeApplication::Connect(std::string fromKey, std::string toKey)
+bool CompositeApplication::Connect(std::string const& fromKey, std::string const& toKey)
 {
-  std::string  key1(fromKey);
-  std::string  key2(toKey);
+  std::string key1(fromKey);
+  std::string key2(toKey);
   Application* app1 = DecodeKey(key1);
   Application* app2 = DecodeKey(key2);
 
@@ -82,17 +85,28 @@ bool CompositeApplication::Connect(std::string fromKey, std::string toKey)
   {
     otbAppLogWARNING("Parameter is already connected ! Override current connection");
   }
-  ProxyParameter::Pointer         proxyParam = ProxyParameter::New();
+  ProxyParameter::Pointer         proxyParam = ProxyParameter::New(
+      Parameter::Info{
+      .key = key1,
+      .name = rawParam1->GetName(),
+      .description = rawParam1->GetDescription()
+      }
+  );
   ProxyParameter::ProxyTargetType target;
   target.first  = app2->GetParameterList();
   target.second = key2;
   proxyParam->SetTarget(target);
-  proxyParam->SetName(rawParam1->GetName());
-  proxyParam->SetDescription(rawParam1->GetDescription());
+  // proxyParam->SetName(rawParam1->GetName());
+  // proxyParam->SetDescription(rawParam1->GetDescription());
   return app1->GetParameterList()->ReplaceParameter(key1, proxyParam.GetPointer());
 }
 
-bool CompositeApplication::ShareParameter(std::string localKey, std::string internalKey, std::string name, std::string desc)
+bool CompositeApplication::ShareParameter(
+    std::string const& localKey,
+    std::string const& internalKey,
+    std::string const& name,
+    std::string const& desc
+)
 {
   std::string  internalKeyCheck(internalKey);
   Application* app       = DecodeKey(internalKeyCheck);
@@ -103,14 +117,20 @@ bool CompositeApplication::ShareParameter(std::string localKey, std::string inte
   std::string  proxyKey(pKey.GetLastElement());
 
   // Create and setup proxy parameter
-  ProxyParameter::Pointer         proxyParam = ProxyParameter::New();
+  ProxyParameter::Pointer         proxyParam = ProxyParameter::New(
+      Parameter::Info{
+      .key         = std::move(proxyKey),
+      .name        = name.empty() ? rawTarget->GetName()        : std::move(name),
+      .description = desc.empty() ? rawTarget->GetDescription() : std::move(desc)
+      }
+  );
   ProxyParameter::ProxyTargetType target;
   target.first  = app->GetParameterList();
   target.second = internalKeyCheck;
   proxyParam->SetTarget(target);
-  proxyParam->SetName(name.empty() ? rawTarget->GetName() : name);
-  proxyParam->SetDescription(desc.empty() ? rawTarget->GetDescription() : desc);
-  proxyParam->SetKey(proxyKey);
+  // proxyParam->SetName(name.empty() ? rawTarget->GetName() : name);
+  // proxyParam->SetDescription(desc.empty() ? rawTarget->GetDescription() : desc);
+  // proxyParam->SetKey(proxyKey);
 
   // Get group parameter where the proxy should be added
   Parameter::Pointer baseParam(proxyParam.GetPointer());
@@ -138,27 +158,29 @@ Application* CompositeApplication::DecodeKey(std::string& key)
   return ret;
 }
 
-Application* CompositeApplication::GetInternalApplication(std::string id)
+Application* CompositeApplication::GetInternalApplication(std::string const& id)
 {
-  if (!m_AppContainer.count(id))
+  auto app = m_AppContainer.find(id);
+  if (app == m_AppContainer.end())
     otbAppLogFATAL("Unknown internal application : " << id);
-  return m_AppContainer[id].App;
+  return app->second.App;
 }
 
-std::string CompositeApplication::GetInternalAppDescription(std::string id)
+std::string const& CompositeApplication::GetInternalAppDescription(std::string const& id) const
 {
-  if (!m_AppContainer.count(id))
+  auto app = m_AppContainer.find(id);
+  if (app == m_AppContainer.end())
     otbAppLogFATAL("Unknown internal application : " << id);
-  return m_AppContainer[id].Desc;
+  return app->second.Desc;
 }
 
-void CompositeApplication::ExecuteInternal(std::string key)
+void CompositeApplication::ExecuteInternal(std::string const& key)
 {
   otbAppLogINFO(<< GetInternalAppDescription(key) << "...");
   GetInternalApplication(key)->Execute();
 }
 
-void CompositeApplication::UpdateInternalParameters(std::string key)
+void CompositeApplication::UpdateInternalParameters(std::string const& key)
 {
   GetInternalApplication(key)->UpdateParameters();
 }

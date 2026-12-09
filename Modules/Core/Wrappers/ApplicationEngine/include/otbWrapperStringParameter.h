@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -23,6 +23,7 @@
 
 #include <string>
 #include "otbWrapperParameter.h"
+#include "otbNewMacro.h"
 
 namespace otb
 {
@@ -38,21 +39,23 @@ class OTBApplicationEngine_EXPORT StringParameter : public Parameter
 {
 public:
   /** Standard class typedef */
-  typedef StringParameter               Self;
-  typedef Parameter                     Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = StringParameter;
+  using Superclass   = Parameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(StringParameter, Parameter);
 
+  static constexpr auto Type = ParameterType_String;
+
   /** Set the value */
-  void SetValue(const std::string& value)
+  void SetValue(std::string value)
   {
-    m_Value = value;
+    m_Value = std::move(value);
     SetActive(true);
   }
 
@@ -69,12 +72,12 @@ public:
 
   void ClearValue() override
   {
-    m_Value = "";
+    m_Value.clear();
   }
 
   ParameterType GetType() const override
   {
-    return ParameterType_String;
+    return Type;
   }
 
   std::string ToString() const override
@@ -89,14 +92,10 @@ public:
 
 protected:
   /** Constructor */
-  StringParameter()
-  {
-  }
+  using Parameter::Parameter;
 
   /** Destructor */
-  ~StringParameter() override
-  {
-  }
+  ~StringParameter() override = default;
 
   std::string m_Value;
 
@@ -104,7 +103,7 @@ private:
   StringParameter(const StringParameter&) = delete;
   void operator=(const StringParameter&) = delete;
 
-}; // End class Parameter
+}; // End class StringParameter
 
 } // End namespace Wrapper
 } // End namespace otb

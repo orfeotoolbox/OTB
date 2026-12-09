@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -24,12 +24,11 @@
 
 #include "otbWrapperInputVectorDataParameter.h"
 #include "otbWrapperParameterList.h"
+#include "otbNewMacro.h"
 
 
 namespace otb
 {
-
-
 namespace Wrapper
 {
 
@@ -42,16 +41,18 @@ class OTBApplicationEngine_EXPORT InputVectorDataListParameter : public Paramete
 {
 public:
   /** Standard class typedef */
-  typedef InputVectorDataListParameter            Self;
-  typedef ParameterList<InputVectorDataParameter> Superclass;
-  typedef itk::SmartPointer<Self>                 Pointer;
-  typedef itk::SmartPointer<const Self>           ConstPointer;
+  using Self         = InputVectorDataListParameter;
+  using Superclass   = ParameterList<InputVectorDataParameter>;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(InputVectorDataListParameter, ParameterList);
+
+  static constexpr auto Type = ParameterType_InputVectorDataList;
 
   /** Get one list of the stored image. */
   const VectorDataListType* GetVectorDataList() const;
@@ -61,7 +62,7 @@ public:
   //
   // FIXME: Definition is not const-correct because
   // InputVectorDataParameter::GetVectorData() is not const-correct!
-  const VectorDataType* GetNthVectorData(std::size_t);
+  const VectorDataType* GetNthVectorData(std::size_t) const;
 
   /** Set the list of image. */
   void SetVectorDataList(VectorDataListType*);
@@ -82,15 +83,15 @@ public:
 
   ParameterType GetType() const override
   {
-    return ParameterType_InputVectorDataList;
+    return Type;
   }
 
 protected:
   /** Constructor */
-  InputVectorDataListParameter();
+  InputVectorDataListParameter(Info info = Info{});
 
   /** Destructor */
-  ~InputVectorDataListParameter() override;
+  ~InputVectorDataListParameter() override = default;
 
 private:
   InputVectorDataListParameter(const Parameter&) = delete;
@@ -108,7 +109,6 @@ private:
 }; // End class InputVectorDataList Parameter
 
 } // End namespace Wrapper
-
 } // End namespace otb
 
 #endif

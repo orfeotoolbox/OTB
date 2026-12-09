@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -455,7 +455,7 @@ const Parameter* Application::GetParameterByKey(std::string const& name, bool fo
 void Application::Init()
 {
   m_DocExample    = DocExampleStructure::New();
-  m_ParameterList = ParameterGroup::New();
+  m_ParameterList = ParameterGroup::New(Parameter::Info{});
   m_IsInPrivateDo = true;
   this->DoInit();
   m_IsInPrivateDo = false;
@@ -467,7 +467,7 @@ T* downcast_check(Parameter* param)
   T* down = dynamic_cast<T*>(param);
   if (down == nullptr)
   {
-    param->TypeError(ParameterTypeToString(T::New()->GetType()));
+    param->TypeError(ParameterTypeToString(T::Type));
   }
   return down;
 }
@@ -478,7 +478,7 @@ const T* const_downcast_check(const Parameter* param)
   const T* down = dynamic_cast<const T*>(param);
   if (down == nullptr)
   {
-    param->TypeError(ParameterTypeToString(T::New()->GetType()));
+    param->TypeError(ParameterTypeToString(T::Type));
   }
   return down;
 }
@@ -1866,7 +1866,7 @@ bool Application::ConnectImage(std::string in, Application* app, std::string out
     {
       return false;
     }
-    inListParam->InsertElement(InputImageParameter::New(), inListParam->Size());
+    inListParam->InsertElement(InputImageParameter::New(Parameter::Info{}), inListParam->Size());
     inParam = (inListParam->GetNthElement(inListParam->Size() - 1)).GetPointer();
   }
   param                          = app->GetParameterByKey(out);

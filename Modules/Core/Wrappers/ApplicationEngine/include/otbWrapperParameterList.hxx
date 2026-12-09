@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -35,18 +35,6 @@ namespace otb
 namespace Wrapper
 {
 
-
-/*****************************************************************************/
-template <typename T>
-ParameterList<T>::ParameterList() : AbstractParameterList(), m_Parameters()
-{
-}
-
-/*****************************************************************************/
-template <typename T>
-ParameterList<T>::~ParameterList()
-{
-}
 
 /*****************************************************************************/
 template <typename T>
@@ -105,7 +93,7 @@ void ParameterList<T>::AddFromFileName(const std::string& filename)
 {
   assert(!filename.empty());
 
-  typename T::Pointer p(T::New());
+  typename T::Pointer p(T::New(this->m_Info));
 
   p->FromString(filename);
 
@@ -122,7 +110,7 @@ void ParameterList<T>::AddFromFileName(const std::string& filename)
 template <typename T>
 void ParameterList<T>::Insert(const std::string& filename, std::size_t index)
 {
-  typename T::Pointer p(T::New());
+  typename T::Pointer p(T::New(this->m_Info));
 
   p->FromString(filename);
 
@@ -165,8 +153,8 @@ std::size_t ParameterList<T>::SetStrings(const StringVector& strings)
 
   if (!strings.empty())
   {
-    std::transform(strings.begin(), strings.end(), std::back_inserter(m_Parameters), [](auto s) -> auto {
-      typename T::Pointer parameter(T::New());
+    std::transform(strings.begin(), strings.end(), std::back_inserter(m_Parameters), [&](auto s) -> auto {
+      typename T::Pointer parameter(T::New(this->m_Info));
       parameter->FromString(s);
       return parameter;
     });
@@ -316,7 +304,7 @@ typename L::ObjectType* ParameterList<T>::GetObjectList(L& this_list, Get get)
 /*****************************************************************************/
 template <typename T>
 template <typename L, typename Get>
-const typename L::ObjectType* ParameterList<T>::GetObjectList(L& this_list, Get get) const
+const typename L::ObjectType* ParameterList<T>::GetObjectList(L const& this_list, Get get) const
 {
   return const_cast<ParameterList<T>*>(this)->GetObjectList(this_list, get);
 }

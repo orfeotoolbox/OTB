@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -21,14 +21,13 @@
 #ifndef otbWrapperInputFilenameListParameter_h
 #define otbWrapperInputFilenameListParameter_h
 
-
 #include "otbWrapperParameterList.h"
 #include "otbWrapperStringParameter.h"
+#include "otbNewMacro.h"
 
 
 namespace otb
 {
-
 namespace Wrapper
 {
 
@@ -43,20 +42,22 @@ class OTBApplicationEngine_EXPORT InputFilenameListParameter : public ParameterL
   // Public types.
 public:
   /** Standard class typedef */
-  typedef InputFilenameListParameter     Self;
-  typedef ParameterList<StringParameter> Superclass;
+  using Self         = InputFilenameListParameter;
+  using Superclass   = ParameterList<StringParameter>;
 
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   //
   // Public methods.
 public:
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(InputFilenameListParameter, Superclass);
+
+  static constexpr auto Type = ParameterType_InputFilenameList;
 
   /** */
   Role GetDirection(std::size_t) const override;
@@ -70,17 +71,17 @@ public:
   /** */
   const std::string& GetFilenameFilter() const override;
 
-  ParameterType GetType() const override;
+  ParameterType GetType() const override
+  {
+    return Type;
+  }
 
-
-  //
-  // Protected methods.
 protected:
   /** Constructor */
-  InputFilenameListParameter();
+  InputFilenameListParameter(Info info = Info{});
 
   /** Destructor */
-  ~InputFilenameListParameter() override;
+  ~InputFilenameListParameter() override = default;
 
   //
   // Private methods.
@@ -91,7 +92,6 @@ private:
 }; // End class InputFilenameList Parameter
 
 } // End namespace Wrapper
-
 } // End namespace otb
 
 #endif

@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -24,12 +24,11 @@
 
 #include "otbWrapperParameterList.h"
 #include "otbWrapperStringParameter.h"
+#include "otbNewMacro.h"
 
 
 namespace otb
 {
-
-
 namespace Wrapper
 {
 
@@ -44,18 +43,20 @@ class OTBApplicationEngine_EXPORT StringListParameter : public ParameterList<Str
   // Public methods.
 public:
   /** Standard class typedef */
-  typedef StringListParameter            Self;
-  typedef ParameterList<StringParameter> Superclass;
-  typedef itk::SmartPointer<Self>        Pointer;
-  typedef itk::SmartPointer<const Self>  ConstPointer;
+  using Self           = StringListParameter;
+  using Superclass     = ParameterList<StringParameter>;
+  using Pointer        = itk::SmartPointer<Self>;
+  using ConstPointer   = itk::SmartPointer<const Self>;
 
-  typedef StringListInterface::StringVector StringListType;
+  using StringListType = StringListInterface::StringVector;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(StringListParameter, ParameterList);
+
+  static constexpr auto Type = ParameterType_StringList;
 
   /** Set the value */
   void SetValue(const StringListInterface::StringVector&);
@@ -81,17 +82,17 @@ public:
 
   ParameterType GetType() const override
   {
-    return ParameterType_StringList;
+    return Type;
   }
 
   //
   // Protected methods.
 protected:
   /** Constructor */
-  StringListParameter();
+  StringListParameter(Info info = Info{});
 
   /** Destructor */
-  ~StringListParameter() override;
+  ~StringListParameter() override = default;
 
   //
   // Private methods.
@@ -99,11 +100,9 @@ private:
   StringListParameter(const StringListParameter&) = delete;
 
   void operator=(const StringListParameter&) = delete;
-
 }; // End class Parameter
 
 } // End namespace Wrapper
-
 } // End namespace otb
 
 #endif

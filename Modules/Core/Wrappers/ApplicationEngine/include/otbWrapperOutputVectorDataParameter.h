@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -25,6 +25,7 @@
 
 #include "otbVectorData.h"
 #include "otbVectorDataFileWriter.h"
+#include "otbNewMacro.h"
 #include <string>
 
 namespace otb
@@ -41,17 +42,18 @@ class OTBApplicationEngine_EXPORT OutputVectorDataParameter : public Parameter
 {
 public:
   /** Standard class typedef */
-  typedef OutputVectorDataParameter     Self;
-  typedef Parameter                     Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = OutputVectorDataParameter;
+  using Superclass   = Parameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(OutputVectorDataParameter, Parameter);
 
+  static constexpr auto Type = ParameterType_OutputVectorData;
 
   /** Set the value */
   itkSetObjectMacro(VectorData, VectorDataType);
@@ -68,8 +70,7 @@ public:
   /** Return any value */
   VectorDataType* GetValue(void);
 
-  void SetFileName(const char* filename);
-  void SetFileName(const std::string& filename);
+  void SetFileName(std::string filename);
 
   itkGetStringMacro(FileName);
 
@@ -79,7 +80,7 @@ public:
 
   ParameterType GetType() const override
   {
-    return ParameterType_OutputVectorData;
+    return Type;
   }
 
   std::string ToString() const override
@@ -94,13 +95,10 @@ public:
 
 protected:
   /** Constructor */
-  OutputVectorDataParameter();
+  OutputVectorDataParameter(Info info = Info{});
 
   /** Destructor */
-  ~OutputVectorDataParameter() override
-  {
-  }
-
+  ~OutputVectorDataParameter() override = default;
 
   VectorDataType::Pointer m_VectorData;
   std::string             m_FileName;

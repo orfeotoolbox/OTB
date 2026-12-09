@@ -9,7 +9,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -23,6 +23,7 @@
 
 #include "otbWrapperParameter.h"
 #include "OTBApplicationEngineExport.h"
+#include "otbNewMacro.h"
 #include <string>
 
 namespace otb
@@ -39,16 +40,18 @@ class OTBApplicationEngine_EXPORT BoolParameter : public Parameter
 {
 public:
   /** Standard class typedef */
-  typedef BoolParameter                 Self;
-  typedef Parameter                     Superclass;
-  typedef itk::SmartPointer<Self>       Pointer;
-  typedef itk::SmartPointer<const Self> ConstPointer;
+  using Self         = BoolParameter;
+  using Superclass   = Parameter;
+  using Pointer      = itk::SmartPointer<Self>;
+  using ConstPointer = itk::SmartPointer<const Self>;
 
   /** Defining ::New() static method */
-  itkNewMacro(Self);
+  otbNewMacro(Self);
 
   /** RTTI support */
   itkTypeMacro(BoolParameter, Parameter);
+
+  static constexpr auto Type = ParameterType_Bool;
 
   /** This parameter is ON/OFF switch, it always has a value */
   bool HasValue() const override
@@ -62,7 +65,10 @@ public:
   void SetValue(bool state);
   void SetValue(const std::string& str);
 
-  ParameterType GetType() const override;
+  ParameterType GetType() const override
+  {
+    return Type;
+  }
 
   int         ToInt() const override;
   std::string ToString() const override;
@@ -73,18 +79,16 @@ public:
 
 protected:
   /** Constructor */
-  BoolParameter();
+  using Parameter::Parameter;
 
   /** Destructor */
-  ~BoolParameter() override
-  {
-  }
+  ~BoolParameter() override = default;
 
 private:
   BoolParameter(const BoolParameter&) = delete;
   void operator=(const BoolParameter&) = delete;
 
-  bool m_Value;
+  bool m_Value = false;
 };
 
 } // end of namespace Wrapper
