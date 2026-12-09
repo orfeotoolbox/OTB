@@ -19,6 +19,7 @@
  */
 
 #include "otbSARMetadata.h"
+#include "otbSARMetadataUtilities.h"
 #include "otbSarCalibrationLookupData.h"
 #include "otbNISARCalibrationLookupData.h"
 #include "otbSentinel1CalibrationLookupData.h"
@@ -226,11 +227,11 @@ void SARParam::FromKeywordlist(const MetaData::Keywordlist & kwl, const std::str
   numberOfLinesPerBurst   = ::value_or_throw<unsigned long>(kwl, prefix + "NumberOfLinesPerBurst", "(FromKeywordlist)");
   numberOfSamplesPerBurst = ::value_or_throw<unsigned long>(kwl, prefix + "NumberOfSamplesPerBurst", "(FromKeywordlist)");
 
-  centerSceneCoord.FromKeywordlist(kwl, prefix + "CenterSceneCoord");
-  ulSceneCoord.FromKeywordlist(kwl, prefix + "ulSceneCoord");
-  urSceneCoord.FromKeywordlist(kwl, prefix + "urSceneCoord");
-  lrSceneCoord.FromKeywordlist(kwl, prefix + "lrSceneCoord");
-  llSceneCoord.FromKeywordlist(kwl, prefix + "llSceneCoord");
+  centerSceneCoord = InfoSceneCoord::FromKeywordlist(kwl, prefix + "CenterSceneCoord");
+  ulSceneCoord     = InfoSceneCoord::FromKeywordlist(kwl, prefix + "ulSceneCoord");
+  urSceneCoord     = InfoSceneCoord::FromKeywordlist(kwl, prefix + "urSceneCoord");
+  lrSceneCoord     = InfoSceneCoord::FromKeywordlist(kwl, prefix + "lrSceneCoord");
+  llSceneCoord     = InfoSceneCoord::FromKeywordlist(kwl, prefix + "llSceneCoord");
 
   KeywordlistToVector(azimuthFmRates,                 kwl, prefix + "AzimuthFmRates");
   KeywordlistToVector(dopplerCentroids,               kwl, prefix + "DopplerCentroid");
@@ -469,40 +470,61 @@ CoordinateConversionRecord CoordinateConversionRecord::FromKeywordlist(const Met
 
 void InfoSceneCoord::ToKeywordlist(MetaData::Keywordlist &kwl, const std::string &prefix) const
 {
-  std::ostringstream oss;
-  oss << azimuthTime;
-  kwl.emplace(prefix + "AzimuthTime",     oss.str());
-  kwl.emplace(prefix + "referenceRow",    to_string_with_precision(referenceRow));
-  kwl.emplace(prefix + "referenceColumn", to_string_with_precision(referenceColumn));
-  kwl.emplace(prefix + "latitude",        to_string_with_precision(latitude));
-  kwl.emplace(prefix + "longitude",       to_string_with_precision(longitude));
-  kwl.emplace(prefix + "rangeTime",       to_string_with_precision(rangeTime));
-  kwl.emplace(prefix + "incidenceAngle",  to_string_with_precision(incidenceAngle));
+  if (azimuthTime)
+  {
+    std::ostringstream oss;
+    oss << *azimuthTime;
+    kwl.emplace(prefix + "AzimuthTime",     oss.str());
+  }
+
+  auto serialize = [&](std::string && name, auto const& data) {
+    if (data)
+    {
+      kwl.emplace(std::move(name), to_string_with_precision(*data));
+    }
+  };
+  serialize(prefix + "referenceRow",    referenceRow);
+  serialize(prefix + "referenceColumn", referenceColumn);
+  serialize(prefix + "latitude",        latitude);
+  serialize(prefix + "longitude",       longitude);
+  serialize(prefix + "rangeTime",       rangeTime);
+  serialize(prefix + "incidenceAngle",  incidenceAngle);
 }
 
 InfoSceneCoord InfoSceneCoord::FromKeywordlist(const MetaData::Keywordlist &kwl, const std::string &prefix)
 {
-  InfoSceneCoord output;
-
-#if 1
-  output.azimuthTime = ::value_or_throw<MetaData::TimePoint>(kwl, prefix + "AzimuthTime", "(InfoSceneCoord::FromKeywordlist)");
-#else
-  std::istringstream iss(Get(kwl, prefix + "AzimuthTime"));
-  if (!(iss >> output.azimuthTime))
+  try
   {
-    otbGenericExceptionMacro(itk::ExceptionObject,
-        << "Unable to decode " << Get(kwl, prefix + "AzimuthTime"));
+    // Thanks to the Throw policy, we make sure any invalid field invalidates the the complete
+    // InfoSceneCoord, yet, we tolerate missing fields.
+    // Question: is it the right approach?
+    InfoSceneCoord output{};
+    output.azimuthTime = value_or<MetaData::TimePoint, OnMissing::WarnAndReturnNone, OnDecodingError::Throw>(
+      kwl, prefix + "AzimuthTime", "(InfoSceneCoord::FromKeywordlist)");
+
+    auto get_ul_value = [](dict_t const& kwl, std::string const& key, otb::string_view context)
+    {
+      return value_or<unsigned long, OnMissing::WarnAndReturnNone, OnDecodingError::Throw>(kwl, key, context);
+    };
+    auto get_f64l_value = [](dict_t const& kwl, std::string const& key, otb::string_view context)
+    {
+      return value_or<double, OnMissing::WarnAndReturnNone, OnDecodingError::Throw>(kwl, key, context);
+    };
+
+    output.referenceRow    = get_ul_value  (kwl, prefix + "referenceRow",    "(InfoSceneCoord::FromKeywordlist)");
+    output.referenceColumn = get_ul_value  (kwl, prefix + "referenceColumn", "(InfoSceneCoord::FromKeywordlist)");
+    output.latitude        = get_f64l_value(kwl, prefix + "latitude",        "(InfoSceneCoord::FromKeywordlist)");
+    output.longitude       = get_f64l_value(kwl, prefix + "longitude",       "(InfoSceneCoord::FromKeywordlist)");
+    output.rangeTime       = get_f64l_value(kwl, prefix + "rangeTime",       "(InfoSceneCoord::FromKeywordlist)");
+    output.incidenceAngle  = get_f64l_value(kwl, prefix + "incidenceAngle",  "(InfoSceneCoord::FromKeywordlist)");
+
+    return output;
   }
-#endif
-
-  output.referenceRow    = ::value_or_throw<unsigned long>(kwl, prefix + "referenceRow", "(InfoSceneCoord::FromKeywordlist)");
-  output.referenceColumn = ::value_or_throw<unsigned long>(kwl, prefix + "referenceColumn", "(InfoSceneCoord::FromKeywordlist)");
-  output.latitude        = ::value_or_throw<double>(kwl, prefix + "latitude", "(InfoSceneCoord::FromKeywordlist)");
-  output.longitude       = ::value_or_throw<double>(kwl, prefix + "longitude", "(InfoSceneCoord::FromKeywordlist)");
-  output.rangeTime       = ::value_or_throw<double>(kwl, prefix + "rangeTime", "(InfoSceneCoord::FromKeywordlist)");
-  output.incidenceAngle  = ::value_or_throw<double>(kwl, prefix + "incidenceAngle", "(InfoSceneCoord::FromKeywordlist)");
-
-  return output;
+  catch (std::exception const& e)
+  {
+    otbLogMacro(Warning, << "Cannot extract " << prefix <<" metadata: " << e.what());
+  }
+  return {};
 }
 
 void SARCalib::ToKeywordlist(MetaData::Keywordlist & kwl, const std::string & prefix) const
