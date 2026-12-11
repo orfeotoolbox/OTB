@@ -429,10 +429,16 @@ macro(_OTB_DO_GENERATE_EXPORT_HEADER TARGET_LIBRARY)
     # When OTB_DIR is declared with P0_MODULE, it is with find_package(OTB) and
     # it is automatically set to otb cmake files directory
     configure_file("${OTB_DIR}/exportheader.cmake.in"
-  "${EXPORT_FILE_NAME}" @ONLY)
-  else()
+      "${EXPORT_FILE_NAME}" @ONLY)
+  elseif(EXISTS "${CMAKE_SOURCE_DIR}/CMake/exportheader.cmake.in")
+    # Otherwise if exportheader.cmake.in is found locally => use it
     configure_file("${CMAKE_SOURCE_DIR}/CMake/exportheader.cmake.in"
-    "${EXPORT_FILE_NAME}" @ONLY)
+      "${EXPORT_FILE_NAME}" @ONLY)
+  else()
+    # Otherwise => Fall back to "${OTB_dir}" when the external module doesn't
+    # provide a version of the file
+    configure_file("${OTB_DIR}/exportheader.cmake.in"
+      "${EXPORT_FILE_NAME}" @ONLY)
   endif()
 endmacro()
 
