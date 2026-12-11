@@ -499,24 +499,24 @@ InfoSceneCoord InfoSceneCoord::FromKeywordlist(const MetaData::Keywordlist &kwl,
     // InfoSceneCoord, yet, we tolerate missing fields.
     // Question: is it the right approach?
     InfoSceneCoord output{};
-    output.azimuthTime = value_or<MetaData::TimePoint, OnMissing::WarnAndReturnNone, OnDecodingError::Throw>(
+    output.azimuthTime = value_or<MetaData::TimePoint, OnMissing::TraceAndReturnNone, OnDecodingError::Throw>(
       kwl, prefix + "AzimuthTime", "(InfoSceneCoord::FromKeywordlist)");
 
-    auto get_ul_value = [](dict_t const& kwl, std::string const& key, otb::string_view context)
+    auto get_ul_value = [&](std::string const& key, otb::string_view context)
     {
-      return value_or<unsigned long, OnMissing::WarnAndReturnNone, OnDecodingError::Throw>(kwl, key, context);
+      return value_or<unsigned long, OnMissing::TraceAndReturnNone, OnDecodingError::Throw>(kwl, key, context);
     };
-    auto get_f64l_value = [](dict_t const& kwl, std::string const& key, otb::string_view context)
+    auto get_f64l_value = [&](std::string const& key, otb::string_view context)
     {
-      return value_or<double, OnMissing::WarnAndReturnNone, OnDecodingError::Throw>(kwl, key, context);
+      return value_or<double, OnMissing::TraceAndReturnNone, OnDecodingError::Throw>(kwl, key, context);
     };
 
-    output.referenceRow    = get_ul_value  (kwl, prefix + "referenceRow",    "(InfoSceneCoord::FromKeywordlist)");
-    output.referenceColumn = get_ul_value  (kwl, prefix + "referenceColumn", "(InfoSceneCoord::FromKeywordlist)");
-    output.latitude        = get_f64l_value(kwl, prefix + "latitude",        "(InfoSceneCoord::FromKeywordlist)");
-    output.longitude       = get_f64l_value(kwl, prefix + "longitude",       "(InfoSceneCoord::FromKeywordlist)");
-    output.rangeTime       = get_f64l_value(kwl, prefix + "rangeTime",       "(InfoSceneCoord::FromKeywordlist)");
-    output.incidenceAngle  = get_f64l_value(kwl, prefix + "incidenceAngle",  "(InfoSceneCoord::FromKeywordlist)");
+    output.referenceRow    = get_ul_value  (prefix + "referenceRow",    "(InfoSceneCoord::FromKeywordlist)");
+    output.referenceColumn = get_ul_value  (prefix + "referenceColumn", "(InfoSceneCoord::FromKeywordlist)");
+    output.latitude        = get_f64l_value(prefix + "latitude",        "(InfoSceneCoord::FromKeywordlist)");
+    output.longitude       = get_f64l_value(prefix + "longitude",       "(InfoSceneCoord::FromKeywordlist)");
+    output.rangeTime       = get_f64l_value(prefix + "rangeTime",       "(InfoSceneCoord::FromKeywordlist)");
+    output.incidenceAngle  = get_f64l_value(prefix + "incidenceAngle",  "(InfoSceneCoord::FromKeywordlist)");
 
     return output;
   }

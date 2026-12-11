@@ -69,6 +69,21 @@ struct WarnAndReturnNone
   }
 };
 
+// TODO: try to see how to merge WarnAndReturnNone & TraceAndReturnNone into
+// NotifyAndReturnNone<LogLevel>
+template <typename T>
+struct TraceAndReturnNone
+{
+  using result_t = std::optional<T>;
+  static result_t notify(otb::string_view key, otb::string_view context)
+  {
+    otbLogMacro(
+        Debug,
+        << "Unable to find '" << key << "' while " << context);
+    return {};
+  }
+};
+
 template <typename T>
 struct Throw
 {
