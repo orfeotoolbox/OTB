@@ -138,7 +138,7 @@ protected:
     assert(outputPtr);
     assert(outputPtr->GetNumberOfComponentsPerPixel() == m_band_names.size());
 
-    auto & meta = inputPtr->GetImageMetadata();
+    auto meta = inputPtr->GetImageMetadata();
 
     if (m_extra_operation)
     {
