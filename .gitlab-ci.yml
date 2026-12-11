@@ -393,7 +393,7 @@ ubuntu-qa-code-coverage:
     - if: $CI_COMMIT_BRANCH == "develop"
     - if: $CI_COMMIT_BRANCH =~ /^release-[0-9]+\.[0-9]+$/
     - if: $SONAR_OTB_TOKEN
-  image: $BUILD_IMAGE_REGISTRY/otb-ubuntu-superbuild-qa:22.04
+  image: $BUILD_IMAGE_REGISTRY/otb-ubuntu-superbuild-qa:24.04
   script:
     - ctest -V -S CI/main_qa.cmake
             -DIMAGE_NAME:string=ubuntu-24.04-llvm-qa
