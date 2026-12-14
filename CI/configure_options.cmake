@@ -57,7 +57,7 @@ set (cmake_configure_option
 if(XDK_INSTALL_PATH)
   list(APPEND cmake_configure_option "CMAKE_PREFIX_PATH=${XDK_INSTALL_PATH}")
   # do not use temporalGapFilling as it is under GNU GPL
-  foreach(remote_module SertitObject otbGRM S1TilingSupportApplications) #DiapOTBModule
+  foreach(remote_module SertitObject otbGRM S1TilingSupportApplications DiapOTBModule) #DiapOTBModule
     list(APPEND cmake_configure_option "Module_${remote_module}:BOOL=ON")
   endforeach()
 endif()

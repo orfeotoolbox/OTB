@@ -76,6 +76,7 @@ Once all blocking issues are closed, and the previous steps are done:
 * [ ] Upload OTB source archive to [Zenodo](https://zenodo.org/) to create a unique Digital Object Identifier (DOI)
 * [ ] Release announcement
     * [ ] On the [forum](https://forum.orfeo-toolbox.org/)
+    * [ ] On the [geodes-tools forum](https://forum.geodes.space/)
     * [ ] On the [blog](https://www.orfeo-toolbox.org/blog/)
 * [ ] Update the Wikipedia page with the version number and release date (https://en.wikipedia.org/wiki/Orfeo_toolbox)
 * [ ] Forward announcement to news_item@osgeo.org ([OSGeo news](https://www.osgeo.org/foundation-news/))
