@@ -55,6 +55,11 @@ if(NOT OTB_USE_SIFTFAST)
   set(BANNED_HEADERS "${BANNED_HEADERS} otbSiftFastImageFilter.h")
 endif()
 
+if(NOT OTB_USE_FFTW)
+  # Ban diapOTB header that use fftw
+  set(BANNED_HEADERS "${BANNED_HEADERS} otbSARFFTCorrelationGridImageFilter.h otbSARTilesCoregistrationFunctor.h otbSARTilesPhaseFilteringFunctor.h")
+endif()
+
 # ************ ADD YOUR BANNED HEADERS HERE ************
 #if(CONDITION)
 #	SET(BANNED_HEADERS "${BANNED_HEADERS} BANNED-HEADER1.h BANNED-HEADER2.h")

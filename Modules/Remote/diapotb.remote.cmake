@@ -24,6 +24,6 @@ otb_fetch_module(${__mod_name}
   "OTB module for SAR processing in Diapason."
   "${OTB_SOURCE_DIR}/Modules/Remote/${__mod_name}"
   GIT_REPOSITORY https://gitlab.orfeo-toolbox.org/remote_modules/diapotb.git
-  GIT_TAG 3.0.0
+  GIT_TAG release-3.0.0
   GIT_SUBMODULES ON
 )
