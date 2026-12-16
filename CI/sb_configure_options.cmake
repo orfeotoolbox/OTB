@@ -19,37 +19,39 @@
 #
 # For know OTB_DEPENDS is build with default value
 
-set ( cmake_configure_option
-"CMAKE_BUILD_TYPE=${CTEST_BUILD_CONFIGURATION}
-CMAKE_INSTALL_PREFIX:PATH=${CTEST_INSTALL_DIRECTORY}")
+set (cmake_configure_option
+    "CMAKE_BUILD_TYPE:STRING=${CTEST_BUILD_CONFIGURATION}"
+    "CMAKE_INSTALL_PREFIX:PATH=${CTEST_INSTALL_DIRECTORY}")
 
 if(WIN32)
-  set (cmake_configure_option
-"${cmake_configure_option}
-CMAKE_C_COMPILER_LAUNCHER=buildcache
-CMAKE_CXX_COMPILER_LAUNCHER=buildcache")
+  list(APPEND cmake_configure_option
+      "CMAKE_C_COMPILER_LAUNCHER:STRING=buildcache"
+      "CMAKE_CXX_COMPILER_LAUNCHER:STRING=buildcache")
 endif()
 
 set ( full_otb_options )
 if(OTB_FULL_BUILD)
-  set(full_otb_options "OTB_BUILD_FeaturesExtraction:BOOL=ON
-OTB_BUILD_Hyperspectral:BOOL=ON
-OTB_BUILD_Learning:BOOL=ON
-OTB_BUILD_Miscellaneous:BOOL=ON
-OTB_BUILD_SAR:BOOL=ON
-OTB_BUILD_Segmentation:BOOL=ON 
-OTB_BUILD_StereoProcessing:BOOL=ON"
-)
+  list(APPEND full_otb_options
+    "OTB_BUILD_FeaturesExtraction:BOOL=ON"
+    "OTB_BUILD_Hyperspectral:BOOL=ON"
+    "OTB_BUILD_Learning:BOOL=ON"
+    "OTB_BUILD_Miscellaneous:BOOL=ON"
+    "OTB_BUILD_SAR:BOOL=ON"
+    "OTB_BUILD_Segmentation:BOOL=ON" 
+    "OTB_BUILD_StereoProcessing:BOOL=ON")
+endif()
+
+if (OTB_USE_FFTW)
+  list(APPEND full_otb_options "OTB_USE_FFTW:BOOL=ON")
 endif()
 
 set(concat_options
-"${cmake_configure_option}
-${full_otb_options}
-")
+  "${cmake_configure_option}"
+  "${full_otb_options}"
+)
 
-#Transform the previous string in list
-string (REPLACE "\n" ";" sb_options ${concat_options})
 
-foreach(item ${sb_options})
-  set( SB_CONFIGURE_OPTIONS "${SB_CONFIGURE_OPTIONS}-D${item};")
+set(SB_CONFIGURE_OPTIONS "")
+foreach(item ${concat_options})
+  list(APPEND SB_CONFIGURE_OPTIONS "-D${item}")
 endforeach(item)

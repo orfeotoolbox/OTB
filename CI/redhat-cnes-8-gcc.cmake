@@ -23,6 +23,7 @@
 set(site_option
     "USE_SYSTEM_OPENSSL:BOOL=ON"
     "OTB_USE_OPENMP:BOOL=OFF"
+    "OTB_USE_FFTW:BOOL=ON"
     "OTB_BUILD_FeaturesExtraction:BOOL=ON"
     "OTB_BUILD_Hyperspectral:BOOL=ON"
     "OTB_BUILD_Learning:BOOL=ON"
@@ -36,6 +37,5 @@ set(site_option
     "OTB_USE_MUPARSERX:BOOL=ON"
     "OTB_USE_OPENCV:BOOL=ON"
     "OTB_USE_SHARK:BOOL=ON"
-    "OTB_USE_FFTW:BOOL=ON"
 )
 

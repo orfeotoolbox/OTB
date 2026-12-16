@@ -109,7 +109,7 @@ ctest_configure(
   )
 
 if( NOT _configure_rv EQUAL 0 )
-  ctest_submit()
+  ctest_submit(HTTPHEADER "Authorization: Bearer $ENV{CDASH_SUBMIT_TOKEN}")
   message( SEND_ERROR "An error occurs during ctest_configure.")
   return()
 endif()
@@ -127,4 +127,4 @@ if( NOT _build_rv EQUAL 0 )
   message( SEND_ERROR "An error occurs during ctest_build.")
 endif()
 
-ctest_submit()
+ctest_submit(HTTPHEADER "Authorization: Bearer $ENV{CDASH_SUBMIT_TOKEN}")

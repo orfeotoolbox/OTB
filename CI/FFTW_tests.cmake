@@ -40,8 +40,8 @@ else()
 endif()
 
 # Find the build name and CI profile. Customize it with FFTW
+set (__CTEST_BUILD_NAME_PREFIX "FFTW Tests")
 set_dash_build_name()
-set (CTEST_BUILD_NAME "FFTW Tests ${ci_ref_name} P-${ci_pipeline_id}")
 
 # Detect site
 if(NOT DEFINED IMAGE_NAME)
@@ -93,4 +93,4 @@ if ( NOT _test_rv EQUAL 0 )
   message( SEND_ERROR "An error occurs during ctest_test.")
 endif()
 
-ctest_submit()
+ctest_submit(HTTPHEADER "Authorization: Bearer $ENV{CDASH_SUBMIT_TOKEN}")

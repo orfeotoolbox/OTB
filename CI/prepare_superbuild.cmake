@@ -45,7 +45,7 @@ if(NOT DEFINED IMAGE_NAME)
 endif()
 set ( CTEST_SITE "${IMAGE_NAME}" )
 
-
+set(__CTEST_BUILD_NAME_PREFIX "Prepare Superbuild")
 # Find the build name and CI profile
 set_dash_build_name()
 
@@ -100,7 +100,7 @@ ctest_configure(BUILD "${CTEST_BINARY_DIRECTORY}"
     )
 
 if ( NOT _configure_rv EQUAL 0 )
-  ctest_submit()
+  ctest_submit(HTTPHEADER "Authorization: Bearer $ENV{CDASH_SUBMIT_TOKEN}")
   message( FATAL_ERROR "An error occurs during ctest_configure. Dependencies might be buggy.")
 endif()
 
@@ -167,11 +167,11 @@ else()
   endif()
   
   if ( ( NOT ${_build_nb_err} EQUAL 0 ) OR ( ${_build_error} EQUAL -1 ))
-    ctest_submit()
+    ctest_submit(HTTPHEADER "Authorization: Bearer $ENV{CDASH_SUBMIT_TOKEN}")
     message( FATAL_ERROR "An error occurs during ctest_build.")
   endif()
   
-  ctest_submit()
+  ctest_submit(HTTPHEADER "Authorization: Bearer $ENV{CDASH_SUBMIT_TOKEN}")
   
   ########################################################################
   ########################################################################

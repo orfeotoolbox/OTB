@@ -43,6 +43,9 @@ else()
 endif()
 
 # Find the build name and CI profile
+if (OTB_FULL_BUILD)
+  set (__CTEST_BUILD_NAME_PREFIX "Complete-build")
+endif()
 set_dash_build_name()
 
 # set pipelines to enable documentation
@@ -112,7 +115,7 @@ file ( WRITE
 
 if ( NOT _configure_rv EQUAL 0 )
   # stop processing here
-  ctest_submit()
+  ctest_submit(HTTPHEADER "Authorization: Bearer $ENV{CDASH_SUBMIT_TOKEN}")
   message( FATAL_ERROR "An error occurs during ctest_configure.")
 endif()
 
@@ -184,7 +187,7 @@ endif()
 if(ci_skip_submit)
   message(STATUS "Skip submit")
 else()
-  ctest_submit()
+  ctest_submit(HTTPHEADER "Authorization: Bearer $ENV{CDASH_SUBMIT_TOKEN}")
 endif()
 
 # ---------------------------- Doxygen -----------------------------------------

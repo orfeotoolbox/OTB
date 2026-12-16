@@ -50,8 +50,8 @@ macro( set_dash_build_name )
 
   endif()
 
-  if (OTB_FULL_BUILD)
-    set (CTEST_BUILD_NAME "Complete-build ${CTEST_BUILD_NAME}")
+  if (__CTEST_BUILD_NAME_PREFIX)
+    set (CTEST_BUILD_NAME "${__CTEST_BUILD_NAME_PREFIX} ${CTEST_BUILD_NAME}")
   endif()
 endmacro()
 
